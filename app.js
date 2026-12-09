@@ -49,12 +49,12 @@ if(prev!=d)emit("nav",{from:prev,to:d});
 }
 const CW=12,CH=130,CB=140;
 function candle(d,an){
-const n=tasks(d).length,c=cnt(d),st=full(d)?"ok":c?"mid":d<T?"bad":"",x=(d-1)*CW,col={ok:"#58cc02",mid:"#f59e0b",bad:"#ff4b4b","":"#bae6fd"}[st],bh=st=="bad"?3:c/n*CH;
-return `<g class="cd" data-d="${d}" style="--i:${an?0:d}"><rect x="${x+5}" y="${CB-CH}" width="2" height="${CH}" fill="${col}" opacity=".6"/>${bh?`<rect x="${x+2}" y="${CB-bh}" width="8" height="${bh}" rx="2" fill="${col}"/>`:""}<rect x="${x}" y="0" width="${CW}" height="${CB+4}" fill="transparent"/>${d==T?`<path d="M${x+6} ${CB+4}l-4 7h8z" fill="#0369a1"/>`:""}</g>`;
+const n=tasks(d).length,c=cnt(d),st=full(d)?"ok":c?"mid":d<T?"bad":"",x=(d-1)*CW,col={ok:"#84c261",mid:"#e3b45c",bad:"#df8a8a","":"#d5e6ec"}[st],bh=st=="bad"?3:c/n*CH;
+return `<g class="cd" data-d="${d}" style="--i:${an?0:d}"><rect x="${x+5}" y="${CB-CH}" width="2" height="${CH}" fill="${col}" opacity=".6"/>${bh?`<rect x="${x+2}" y="${CB-bh}" width="8" height="${bh}" rx="2" fill="${col}"/>`:""}<rect x="${x}" y="0" width="${CW}" height="${CB+4}" fill="transparent"/>${d==T?`<path d="M${x+6} ${CB+4}l-4 7h8z" fill="#4f83a0"/>`:""}</g>`;
 }
 function buildChart(){
-const w=90*CW;let s=`<svg viewBox="0 0 ${w} ${CB+24}" width="${w}" height="${CB+24}"><path d="M0 ${CB}H${w}M0 ${CB-CH/2}H${w}M0 ${CB-CH}H${w}" stroke="#0369a133" stroke-dasharray="3 4"/>`;
-for(let d=1;d<=90;d++){s+=candle(d);if(d%10==0||d==1)s+=`<text x="${(d-1)*CW}" y="${CB+20}" font-size="10" fill="#0369a1">${d}</text>`}
+const w=90*CW;let s=`<svg viewBox="0 0 ${w} ${CB+24}" width="${w}" height="${CB+24}"><path d="M0 ${CB}H${w}M0 ${CB-CH/2}H${w}M0 ${CB-CH}H${w}" stroke="#4f83a033" stroke-dasharray="3 4"/>`;
+for(let d=1;d<=90;d++){s+=candle(d);if(d%10==0||d==1)s+=`<text x="${(d-1)*CW}" y="${CB+20}" font-size="10" fill="#4f83a0">${d}</text>`}
 const c=$("#chart");c.innerHTML=s+"</svg>";c.scrollLeft=(T-1)*CW-c.clientWidth/2;
 }
 const chartDay=d=>{const g=$(`.cd[data-d="${d}"]`);if(g)g.outerHTML=candle(d,1)};
@@ -73,7 +73,7 @@ for(let i=0;i<(innerWidth<600?26:50);i++){const z=.4+Math.random()*.9;P.push({x:
 function burst(x,y,n){if(window.fx3d){window.fx3d.burst(x,y,n);return}for(let i=0;i<n;i++){const a=Math.random()*6.3,v=2+Math.random()*6;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,z:1,s:4+Math.random()*5,a:Math.random()*6,w:.05,r:Math.random()*6,life:90,c:Math.random()<.6?"255,200,226":"255,255,255"})}}
 function loop(t){
 const idle=t-last>2500,tx=idle?Math.sin(t/1700)*.5:nx,ty=idle?Math.cos(t/2300)*.3:ny;
-px+=(tx-px)*.06;py+=(ty-py)*.06;
+px+=(tx-px)*.045;py+=(ty-py)*.045;
 stg.style.setProperty("--px",px.toFixed(3));stg.style.setProperty("--py",py.toFixed(3));
 const r=ku.getBoundingClientRect(),dx=ox-(r.left+46),dy=oy-(r.top+28),dd=Math.hypot(dx,dy)||1,k=ox<0?0:Math.min(4,dd/40)/dd;
 eyes.forEach(e=>e.style.translate=dx*k+"px "+dy*k+"px");

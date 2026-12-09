@@ -65,7 +65,7 @@
     scene.add(root);
 
     var white = new THREE.MeshToonMaterial({ color: 0xffffff });
-    var ink = new THREE.MeshToonMaterial({ color: 0x0c4a6e });
+    var ink = new THREE.MeshToonMaterial({ color: 0x3c5563 });
 
     function blob(x, y, z, r, sy) {
       var g = new THREE.SphereGeometry(r, 24, 18);

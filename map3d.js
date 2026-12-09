@@ -34,7 +34,7 @@ function init(THREE, renderer) {
   if ("outputColorSpace" in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 80);
-  scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x0c4a6e, 1.15));
+  scene.add(new THREE.HemisphereLight(0xeef5f7, 0x3c5563, 1.15));
   const sun = new THREE.DirectionalLight(0xffffff, 1.6);
   sun.position.set(5, 8, 4);
   scene.add(sun);
@@ -46,7 +46,7 @@ function init(THREE, renderer) {
   const toon = (c, o) => new THREE.MeshToonMaterial(Object.assign({ color: c, flatShading: true }, o || {}));
 
   // Truncated cone + snow cap on the upper 22%
-  const cone = new THREE.Mesh(new THREE.CylinderGeometry(RT, RB, H, seg, 1), toon(0x0369a1));
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(RT, RB, H, seg, 1), toon(0x4f83a0));
   cone.position.y = H / 2; G.add(cone);
   const f0 = 0.78, r0 = radAt(f0);
   const snow = new THREE.Mesh(new THREE.CylinderGeometry(RT + 0.012, r0 + 0.012, H * 0.22, seg, 1), toon(0xffffff));
@@ -57,9 +57,9 @@ function init(THREE, renderer) {
   // Island disc + sea rings
   const island = new THREE.Mesh(new THREE.CylinderGeometry(RB + 0.5, RB + 0.72, 0.34, seg), toon(0xfef3c7));
   island.position.y = -0.17; G.add(island);
-  const sea = new THREE.Mesh(new THREE.RingGeometry(RB + 0.4, RB + 1.7, 48), toon(0x38bdf8, { transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
+  const sea = new THREE.Mesh(new THREE.RingGeometry(RB + 0.4, RB + 1.7, 48), toon(0x8ec5d6, { transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
   sea.rotation.x = -Math.PI / 2; sea.position.y = -0.1; G.add(sea);
-  const sea2 = new THREE.Mesh(new THREE.RingGeometry(RB + 1.6, RB + 2.4, 48), toon(0x7dd3fc, { transparent: true, opacity: 0.45, side: THREE.DoubleSide }));
+  const sea2 = new THREE.Mesh(new THREE.RingGeometry(RB + 1.6, RB + 2.4, 48), toon(0xb9dcea, { transparent: true, opacity: 0.45, side: THREE.DoubleSide }));
   sea2.rotation.x = -Math.PI / 2; sea2.position.y = -0.12; G.add(sea2);
 
   // Spiral road: one tube, one draw call
@@ -77,8 +77,8 @@ function init(THREE, renderer) {
   nodes.frustumCulled = false;
   G.add(nodes);
   const M4 = new THREE.Matrix4(), Q0 = new THREE.Quaternion(), V3 = new THREE.Vector3(), S3 = new THREE.Vector3(), COL = new THREE.Color();
-  const MISS = new THREE.Color(0xff4b4b).lerp(new THREE.Color(0xe0f2fe), 0.3);
-  const colorFor = d => full(d) ? COL.set(0x58cc02) : cnt(d) > 0 ? COL.set(0xffc800) : (d < T && cnt(d) === 0) ? COL.copy(MISS) : COL.set(0xe0f2fe);
+  const MISS = new THREE.Color(0xdf8a8a).lerp(new THREE.Color(0xeef5f7), 0.3);
+  const colorFor = d => full(d) ? COL.set(0x84c261) : cnt(d) > 0 ? COL.set(0xf0c75e) : (d < T && cnt(d) === 0) ? COL.copy(MISS) : COL.set(0xeef5f7);
   function setNode(i, s) {
     V3.copy(pts[i]); S3.setScalar(s);
     M4.compose(V3, Q0, S3);
@@ -90,9 +90,9 @@ function init(THREE, renderer) {
   }
 
   // Today ring + selected beam
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.028, 8, 28), new THREE.MeshToonMaterial({ color: 0xffc800, transparent: true, opacity: 0.9 }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.028, 8, 28), new THREE.MeshToonMaterial({ color: 0xf0c75e, transparent: true, opacity: 0.9 }));
   ring.rotation.x = Math.PI / 2; G.add(ring);
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1, 6, 1, true), new THREE.MeshToonMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.55, depthWrite: false }));
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 1, 6, 1, true), new THREE.MeshToonMaterial({ color: 0xb9dcea, transparent: true, opacity: 0.55, depthWrite: false }));
   beam.renderOrder = 2; G.add(beam);
   const placeRing = () => { const d = Math.min(90, Math.max(1, T)); ring.position.copy(pts[d - 1]); };
   let selShown = 0;
@@ -106,7 +106,7 @@ function init(THREE, renderer) {
   }
 
   // Stations: huts at 30/60, summit flag at 90
-  const matWhite = toon(0xffffff), matRed = toon(0xff4b4b);
+  const matWhite = toon(0xffffff), matRed = toon(0xdf8a8a);
   const boxGeo = new THREE.BoxGeometry(0.26, 0.18, 0.22);
   const roofGeo = new THREE.ConeGeometry(0.23, 0.16, 4);
   const doorGeo = new THREE.BoxGeometry(0.07, 0.1, 0.02);
