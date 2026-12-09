@@ -17,13 +17,13 @@ var cam=new THREE.PerspectiveCamera(35,1,0.1,120);
 cam.position.set(BASE.x,BASE.y,BASE.z);
 cam.lookAt(0,0,0);
 /* one hemisphere + one directional light */
-scene.add(new THREE.HemisphereLight(0xe0f2fe,0x0369a1,1.4));
+scene.add(new THREE.HemisphereLight(0xeef5f7,0x4f83a0,1.4));
 var dl=new THREE.DirectionalLight(0xffffff,2.1);
 dl.position.set(4,6,5);
 scene.add(dl);
 function toon(c,flat){return new THREE.MeshToonMaterial({color:c,flatShading:!!flat})}
 /* Mount Fuji: truncated cone */
-var fuji=new THREE.Mesh(new THREE.CylinderGeometry(0.3,3,3.2,10,1),toon(0x0284c7,true));
+var fuji=new THREE.Mesh(new THREE.CylinderGeometry(0.3,3,3.2,10,1),toon(0x6ba0bc,true));
 fuji.position.y=1.6;
 scene.add(fuji);
 /* snow cap on upper 30% + 6 jagged cones */
@@ -79,8 +79,8 @@ mesh.position.set(0,y,z);
 scene.add(mesh);
 return{geo:geo,amp:amp,ph:ph,sp:sp,base:Float32Array.from(geo.attributes.position.array)};
 }
-var seaB=seaPlane(0x0ea5e9,-1.4,0.05,0.15,1.9,0.8);
-var seaF=seaPlane(0x38bdf8,1.7,-0.1,0.19,0,1.25);
+var seaB=seaPlane(0x7fb4cb,-1.4,0.05,0.15,1.9,0.8);
+var seaF=seaPlane(0x8ec5d6,1.7,-0.1,0.19,0,1.25);
 var foam=new THREE.Mesh(new THREE.BoxGeometry(24,0.06,0.24),toon(0xffffff));
 foam.position.set(0,-0.02,4.5);
 scene.add(foam);

@@ -61,7 +61,7 @@ ensure();
 }
 function buildGift(){
 gift=new T3.Group();
-const sky=new T3.MeshToonMaterial({color:0x38bdf8}),deep=new T3.MeshToonMaterial({color:0x0369a1}),gold=new T3.MeshToonMaterial({color:0xffc800});
+const sky=new T3.MeshToonMaterial({color:0x8ec5d6}),deep=new T3.MeshToonMaterial({color:0x4f83a0}),gold=new T3.MeshToonMaterial({color:0xf0c75e});
 const base=new T3.Mesh(new T3.BoxGeometry(64,46,64),sky);base.position.y=-8;gift.add(base);
 const r1=new T3.Mesh(new T3.BoxGeometry(12,48,66),gold);r1.position.y=-8;gift.add(r1);
 const r2=new T3.Mesh(new T3.BoxGeometry(66,48,12),gold);r2.position.y=-8;gift.add(r2);
@@ -213,8 +213,8 @@ scene.add(new T3.HemisphereLight(0xffffff,0x9adcff,1.15));
 const dl=new T3.DirectionalLight(0xffffff,1.7);dl.position.set(140,220,320);scene.add(dl);
 dummy=new T3.Object3D();
 petalCols=[new T3.Color(0xffc8e2),new T3.Color(0xffffff)];
-confCols=[new T3.Color(0x38bdf8),new T3.Color(0x58cc02),new T3.Color(0xffc800),new T3.Color(0xffffff)];
-starCols=[new T3.Color(0xffc800)];
+confCols=[new T3.Color(0x8ec5d6),new T3.Color(0x84c261),new T3.Color(0xf0c75e),new T3.Color(0xffffff)];
+starCols=[new T3.Color(0xf0c75e)];
 petalMesh=makeMesh(new T3.SphereGeometry(1,7,5),PCAP);
 confMesh=makeMesh(new T3.BoxGeometry(1,1,.16),CCAP);
 starMesh=makeMesh(new T3.OctahedronGeometry(1,0),SCAP);
