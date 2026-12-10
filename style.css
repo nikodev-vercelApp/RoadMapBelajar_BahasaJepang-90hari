@@ -171,6 +171,27 @@ button.chip:active{box-shadow:none}
 #map3dTip{position:absolute;left:0;top:0;z-index:2;max-width:230px;background:var(--deep);color:#fff;border-radius:12px;padding:6px 10px;font-size:12px;font-weight:700;line-height:1.4;pointer-events:none;opacity:0;transform:translate(-50%,-115%) scale(.92);transform-origin:bottom center;transition:opacity .15s,transform .15s;box-shadow:0 3px 0 var(--edge-dark)}
 #map3dTip.on{opacity:1;transform:translate(-50%,-125%) scale(1)}
 #map3dTip b{color:#ffe9a3}
+/* Peta Task (grid kotak kegiatan) */
+#peta{position:relative}
+.pmeta{margin-top:10px;font-size:12.5px;font-weight:900;color:var(--deep)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(20px,20px));gap:3px;justify-content:center;margin-top:8px}
+.pgl{grid-column:1/-1;margin:8px 0 2px;font-size:12px;font-weight:900;color:var(--deep);letter-spacing:.02em}
+.pgl:first-child{margin-top:0}
+.pc{width:20px;height:20px;padding:0;border-radius:4px;background:#E0F2FE;border:1px solid var(--edge);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pc:hover,.pc:focus-visible{transform:scale(1.35);box-shadow:0 2px 8px rgba(3,105,161,.35);z-index:1;position:relative}
+.pc.f{background:#0EA5E9;border-color:#0EA5E9}
+.pc.now{border:2px solid #0369A1;animation:pls 1.8s ease-in-out infinite}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(3,105,161,.45)}50%{box-shadow:0 0 0 5px rgba(3,105,161,0)}}
+.lg i.c-pdone{background:#0EA5E9}
+.lg i.c-ptodo{background:#E0F2FE;border:1px solid var(--edge)}
+.lg i.c-pnow{background:#E0F2FE;border:2px solid #0369A1}
+#ptip{position:fixed;z-index:9;max-width:min(80vw,240px);background:var(--ink2);color:#fff;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;line-height:1.4;pointer-events:none;opacity:0;transform:translate(-50%,-100%) scale(.92);transition:opacity .15s,transform .15s;box-shadow:0 3px 0 var(--edge-dark)}
+#ptip.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.scroll-v{scrollbar-width:thin;scrollbar-color:var(--sky) var(--pale)}
+.scroll-v::-webkit-scrollbar{width:10px}
+.scroll-v::-webkit-scrollbar-track{background:var(--pale);border-radius:8px}
+.scroll-v::-webkit-scrollbar-thumb{background:var(--sky);border-radius:8px;border:2px solid var(--pale)}
+.scroll-v::-webkit-scrollbar-thumb:hover{background:var(--deep)}
 /* Kumo mascot */
 #kumo{position:fixed;right:16px;bottom:16px;z-index:8;width:140px;height:110px;cursor:pointer;animation:fl 4s ease-in-out infinite}
 #kumo.has3d{animation:none}
