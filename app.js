@@ -114,7 +114,8 @@ if(!RM)requestAnimationFrame(loop);
 const list=$("#list");
 list.onpointermove=e=>{if(e.pointerType=="touch")return;const c=e.target.closest(".task");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*8+"deg");c.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*6+"deg")};
 list.onpointerout=e=>{const c=e.target.closest(".task");if(c&&!c.contains(e.relatedTarget)){c.style.setProperty("--ry","0deg");c.style.setProperty("--rx","0deg")}};
-list.onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=decodeURIComponent(b.dataset.p);(navigator.clipboard?navigator.clipboard.writeText(p):Promise.reject()).then(()=>{say("Prompt disalin! Tempel di ChatGPT");if(window.JPSound)JPSound.play("copy")},()=>prompt("Salin prompt ini:",p))};
+const copyPrompt=b=>{const p=decodeURIComponent(b.dataset.p);(navigator.clipboard?navigator.clipboard.writeText(p):Promise.reject()).then(()=>{say("Prompt disalin! Tempel di ChatGPT");if(window.JPSound)JPSound.play("copy")},()=>prompt("Salin prompt ini:",p))};
+list.onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;copyPrompt(b)};
 list.onchange=e=>{
 const i=+e.target.dataset.i,a=S.done[sel]=S.done[sel]||[],was=full(sel),on=e.target.checked,card=e.target.closest(".task");
 if(on){if(!a.includes(i))a.push(i)}else{const k=a.indexOf(i);if(k>=0)a.splice(k,1)}
@@ -130,6 +131,45 @@ window.addEventListener("jp:state",()=>{if(window.petaRefresh)petaRefresh()});
 $("#road").onclick=e=>{const b=e.target.closest(".rd");if(b)pick(+b.dataset.d,1)};
 window.petaRefresh=peta;
 $("#pgrid").onclick=e=>{const b=e.target.closest(".pc");if(!b)return;pick(+b.dataset.d,1);const r=b.getBoundingClientRect(),tip=$("#ptip");tip.textContent="Hari "+b.dataset.d+" · "+tasks(+b.dataset.d)[+b.dataset.i].t;tip.style.left=r.left+r.width/2+"px";tip.style.top=r.top-8+"px";tip.classList.add("on");clearTimeout(peta.tt);peta.tt=setTimeout(()=>tip.classList.remove("on"),1600)};
+/* ---- Panel detail task: double klik kotak di grid Peta Task ---- */
+const tm={el:$("#tmodal"),panel:$("#tmpanel"),d:null,i:null,lastFocus:null};
+function tmFill(){
+const d=tm.d,i=tm.i,x=tasks(d)[i],dn=S.done[d]||[],on=dn.includes(i);
+$("#tmtitle").textContent=x.t;
+$("#tmsub").textContent="Hari "+d+" · "+dl(d);
+$("#tmdur").textContent=x.m+" mnt";
+$("#tmsteps").innerHTML=x.s.map(s=>`<li>${s}</li>`).join("");
+const ch=$("#tmchips");ch.innerHTML=x.c.map(chip).join(" ");ch.style.display=x.c.length?"":"none";
+$$("#tmchips [data-p]").forEach(b=>b.onclick=()=>copyPrompt(b));
+const tg=$("#tmtoggle");tg.textContent=on?"Batalkan selesai":"Tandai selesai";tg.classList.toggle("undo",on);
+}
+function tmOpen(d,i){
+tm.d=d;tm.i=i;tm.lastFocus=document.activeElement;
+tmFill();tm.el.hidden=false;document.body.classList.add("tmopen");
+requestAnimationFrame(()=>tm.el.classList.add("on"));
+$("#tmx").focus();
+}
+function tmClose(){
+if(tm.el.hidden)return;
+tm.el.classList.remove("on");document.body.classList.remove("tmopen");
+setTimeout(()=>{if(!tm.el.classList.contains("on"))tm.el.hidden=true},170);
+if(tm.lastFocus&&tm.lastFocus.isConnected)tm.lastFocus.focus();
+tm.d=tm.i=null;
+}
+$("#pgrid").addEventListener("dblclick",e=>{const b=e.target.closest(".pc");if(!b)return;e.preventDefault();const tip=$("#ptip");tip.classList.remove("on");clearTimeout(peta.tt);tmOpen(+b.dataset.d,+b.dataset.i)});
+$("#tmov").onclick=tmClose;
+$("#tmx").onclick=tmClose;
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!tm.el.hidden)tmClose()});
+$("#tmtoggle").onclick=()=>{
+const d=tm.d,i=tm.i;if(d==null)return;
+const a=S.done[d]=S.done[d]||[],was=full(d),on=!a.includes(i);
+if(on)a.push(i);else a.splice(a.indexOf(i),1);
+save();stats();paintRow(d);chartDay(d);peta();if(d==sel)day();
+emit("task",{day:d,index:i,done:on});
+if(on){burst(innerWidth/2,innerHeight/2,16);
+if(!was&&full(d)){cheer(true);say("🎉 Hari "+d+" selesai! すごい！");emit("daydone",{day:d});if(d==30||d==60||d==90)emit("boss",{day:d})}else cheer(false)}
+tmFill();
+};
 $("#chart").onclick=e=>{const c=e.target.closest(".cd");if(c)pick(+c.dataset.d,1)};
 $("#chart").onpointerover=e=>{const c=e.target.closest(".cd");if(c){const d=+c.dataset.d;$("#tip").textContent="Hari "+d+": "+cnt(d)+" dari "+tasks(d).length+" tugas selesai"}};
 $("#tabs").innerHTML=M.map((m,i)=>`<button data-m="${i+1}">${m[0]}</button>`).join(" ");
