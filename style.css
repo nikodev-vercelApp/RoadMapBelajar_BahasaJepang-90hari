@@ -157,6 +157,17 @@ button.chip:active{box-shadow:none}
 #map3dTip{position:absolute;left:0;top:0;z-index:2;max-width:230px;background:var(--deep);color:#fff;border-radius:12px;padding:6px 10px;font-size:12px;font-weight:700;line-height:1.4;pointer-events:none;opacity:0;transform:translate(-50%,-115%) scale(.92);transform-origin:bottom center;transition:opacity .15s,transform .15s;box-shadow:0 3px 0 var(--edge-dark)}
 #map3dTip.on{opacity:1;transform:translate(-50%,-125%) scale(1)}
 #map3dTip b{color:#ffe9a3}
+/* Peta Task grid */
+.pt-wk{margin:12px 0 5px;font-size:13px;font-weight:900;color:var(--deep)}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(20px,1fr));gap:3px}
+.ptc{width:100%;aspect-ratio:1;min-width:18px;max-width:22px;border-radius:4px;background:#E0F2FE;border:1px solid var(--edge);cursor:pointer;transition:transform .15s,background .25s,border-color .25s}
+.ptc.done{background:#0EA5E9;border-color:#0EA5E9}
+.ptc.cur{border:2px solid #0369A1;animation:ptpulse 1.6s ease-in-out infinite}
+.ptc:hover{transform:scale(1.25);z-index:1;position:relative}
+.lg i.pt-done{background:#0EA5E9}
+.lg i.pt-todo{background:#E0F2FE;border:1px solid var(--edge)}
+.lg i.pt-cur{background:#E0F2FE;border:2px solid #0369A1}
+@keyframes ptpulse{0%,100%{box-shadow:0 0 0 0 rgba(3,105,161,.45)}50%{box-shadow:0 0 0 4px rgba(3,105,161,.12)}}
 /* Kumo mascot */
 #kumo{position:fixed;right:16px;bottom:16px;z-index:8;width:140px;height:110px;cursor:pointer;animation:fl 4s ease-in-out infinite}
 #kumo.has3d{animation:none}
