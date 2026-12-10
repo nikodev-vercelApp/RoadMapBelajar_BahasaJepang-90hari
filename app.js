@@ -40,12 +40,31 @@ $("#road").innerHTML=h;$("#goal").textContent=M[mo-1][1];
 }
 function paintRow(d){const r=$(`.rd[data-d="${d}"]`);if(!r)return;const dn=S.done[d]||[];r.classList.toggle("ok",full(d));r.querySelectorAll("u").forEach((u,i)=>u.classList.toggle("f",dn.includes(i)))}
 const tabs=()=>$$("#tabs button").forEach((b,i)=>b.classList.toggle("on",i==mo-1));
+/* ---- Peta Task: grid kotak kecil, satu kotak per kegiatan ---- */
+let petaDone=null;
+function petaStruct(){
+if(petaDone)return;
+const g=$("#pgrid");let h="",n=0;
+for(let d=1;d<=90;d++){const w=Math.floor((d-1)/7);
+if(d==1||(d-1)%7==0)h+=`<p class="pgl">Minggu ${w+1}: ${W[w][0]}</p>`;
+tasks(d).forEach((x,i)=>{n++;h+=`<button type="button" class="pc" data-d="${d}" data-i="${i}" aria-label="Hari ${d}: ${x.t}"></button>`})}
+g.innerHTML=h;$("#pcnt").textContent=n+" kegiatan dari 90 hari";petaDone=true;peta();
+}
+function peta(){
+if(!petaDone)return;
+$$("#pgrid .pc").forEach(c=>{
+const d=+c.dataset.d,i=+c.dataset.i,on=(S.done[d]||[]).includes(i);
+c.classList.toggle("f",on);
+c.classList.toggle("now",!on&&d==T&&i==(S.done[T]||[]).length);
+c.title="Hari "+d+" · "+tasks(d)[i].t});
+}
 function pick(d,sc){
 const prev=sel;
 sel=d;const m=Math.ceil(d/30);
 if(m!=mo){mo=m;road();tabs()}else $$(".rd").forEach(r=>r.classList.toggle("sel",+r.dataset.d==d));
 day();if(sc)$("#today").scrollIntoView({behavior:"smooth"});
 if(prev!=d)emit("nav",{from:prev,to:d});
+peta();
 }
 const CW=12,CH=130,CB=140;
 function candle(d,an){
@@ -100,14 +119,17 @@ list.onchange=e=>{
 const i=+e.target.dataset.i,a=S.done[sel]=S.done[sel]||[],was=full(sel),on=e.target.checked,card=e.target.closest(".task");
 if(on){if(!a.includes(i))a.push(i)}else{const k=a.indexOf(i);if(k>=0)a.splice(k,1)}
 card.classList.toggle("on",on);card.classList.remove("pop");void card.offsetWidth;if(on)card.classList.add("pop");
-save();bar();stats();paintRow(sel);chartDay(sel);
+save();bar();stats();paintRow(sel);chartDay(sel);peta();
 emit("task",{day:sel,index:i,done:on});
 if(on){const r=e.target.nextElementSibling.getBoundingClientRect();burst(r.left+15,r.top+15,16);
 if(!was&&full(sel)){cheer(true);say("🎉 Hari "+sel+" selesai! すごい！");emit("daydone",{day:sel});if(sel==30||sel==60||sel==90)emit("boss",{day:sel})}else cheer(false)}
 };
 $("#pv").onclick=()=>pick(Math.max(1,sel-1));
 $("#nx").onclick=()=>pick(Math.min(90,sel+1));
+window.addEventListener("jp:state",()=>{if(window.petaRefresh)petaRefresh()});
 $("#road").onclick=e=>{const b=e.target.closest(".rd");if(b)pick(+b.dataset.d,1)};
+window.petaRefresh=peta;
+$("#pgrid").onclick=e=>{const b=e.target.closest(".pc");if(!b)return;pick(+b.dataset.d,1);const r=b.getBoundingClientRect(),tip=$("#ptip");tip.textContent="Hari "+b.dataset.d+" · "+tasks(+b.dataset.d)[+b.dataset.i].t;tip.style.left=r.left+r.width/2+"px";tip.style.top=r.top-8+"px";tip.classList.add("on");clearTimeout(peta.tt);peta.tt=setTimeout(()=>tip.classList.remove("on"),1600)};
 $("#chart").onclick=e=>{const c=e.target.closest(".cd");if(c)pick(+c.dataset.d,1)};
 $("#chart").onpointerover=e=>{const c=e.target.closest(".cd");if(c){const d=+c.dataset.d;$("#tip").textContent="Hari "+d+": "+cnt(d)+" dari "+tasks(d).length+" tugas selesai"}};
 $("#tabs").innerHTML=M.map((m,i)=>`<button data-m="${i+1}">${m[0]}</button>`).join(" ");
@@ -120,5 +142,5 @@ const ttl=$("#ttl");ttl.setAttribute("aria-label",ttl.textContent);
 ttl.innerHTML=[...ttl.textContent].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join(" ");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
 $$(".rv").forEach(c=>io.observe(c));
-tabs();road();day();stats();buildChart();
+tabs();road();day();stats();buildChart();petaStruct();
 setTimeout(()=>say("こんにちは！ Ayo mulai belajar"),1200);
