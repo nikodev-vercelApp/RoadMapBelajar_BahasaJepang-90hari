@@ -21,6 +21,13 @@ window.JPQ=JPQ;
 /* ---------- toolbar UI ---------- */
 const el=id=>document.getElementById(id);
 const qBtn=el("qlty"),sBtn=el("snd"),eBtn=el("exp"),iBtn=el("imp"),fInp=el("impf"),tEl=el("toast");
+
+/* toolbar visibility: hidden by default, toggle with double-click on page title, Escape hides */
+const tbEl=el("toolbar"),ttlEl=el("ttl");
+if(tbEl&&ttlEl){
+ttlEl.addEventListener("dblclick",()=>{tbEl.classList.toggle("show")});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")tbEl.classList.remove("show")});
+}
 let toastT=0;
 function toast(msg){
 if(!tEl)return;
