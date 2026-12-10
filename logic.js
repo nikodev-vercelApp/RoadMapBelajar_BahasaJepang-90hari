@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 let S={};try{S=JSON.parse(localStorage.getItem("jp90"))||{}}catch(e){}
-const n0=new Date();S.done=S.done||{};
+const n0=new Date();S.done=S.done||{};S.dates=S.dates||{};
 S.start=S.start||[n0.getFullYear(),String(n0.getMonth()+1).padStart(2,"0"),String(n0.getDate()).padStart(2,"0")].join("-");
 const save=()=>{try{localStorage.setItem("jp90",JSON.stringify(S))}catch(e){}};
 const today=()=>Math.min(90,Math.max(1,Math.floor((new Date().setHours(0,0,0,0)-new Date(S.start+"T00:00:00"))/864e5)+1));
@@ -31,5 +31,10 @@ function tasks(d){
 }
 
 const cnt=d=>(S.done[d]||[]).length,full=d=>cnt(d)>=tasks(d).length;
+/* Completion date tracking: one entry per finished task, keyed "day-index". */
+const dkey=(d,i)=>d+"-"+i,dlocal=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+const markDone=(d,i)=>{if(!Object.prototype.hasOwnProperty.call(S.dates,dkey(d,i)))S.dates[dkey(d,i)]=dlocal(new Date())};
+const unmarkDone=(d,i)=>{delete S.dates[dkey(d,i)]};
+function getCompletionsPerDay(){const o={};for(const k in S.dates){const v=S.dates[k];if(typeof v=="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v))o[v]=(o[v]||0)+1}return o}
 let T=today(),sel=T,mo=Math.ceil(T/30);
 const dl=d=>new Date(new Date(S.start+"T00:00:00").getTime()+(d-1)*864e5).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"});

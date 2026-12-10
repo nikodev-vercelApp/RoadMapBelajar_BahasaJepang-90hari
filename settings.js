@@ -70,9 +70,9 @@ function stamp(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDa
 function snapshot(){
 try{
 const raw=localStorage.getItem("jp90");
-if(raw){const o=JSON.parse(raw);if(o&&typeof o=="object"&&!Array.isArray(o))return{done:o.done||{},start:o.start||S.start}}
+if(raw){const o=JSON.parse(raw);if(o&&typeof o=="object"&&!Array.isArray(o))return{done:o.done||{},start:o.start||S.start,dates:o.dates||{}}}
 }catch(e){}
-return{done:S.done,start:S.start};
+return{done:S.done,start:S.start,dates:S.dates||{}};
 }
 function doExport(){
 const now=new Date();
@@ -97,6 +97,13 @@ const d=o.data;
 if(!isObj(d))return false;
 if(typeof d.start!="string"||!/^\d{4}-\d{2}-\d{2}$/.test(d.start))return false;
 if(!isObj(d.done))return false;
+/* dates is optional (old backups remain valid); if present it must be a map of YYYY-MM-DD strings */
+if("dates" in d){
+if(!isObj(d.dates))return false;
+for(const v of Object.values(d.dates)){
+if(typeof v!="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
+}
+}
 for(const k of Object.keys(d.done)){
 if(!/^([1-9]|[1-8][0-9]|90)$/.test(k))return false;
 const a=d.done[k];
@@ -118,7 +125,7 @@ let o=null;
 try{o=JSON.parse(String(rd.result))}catch(e){o=null}
 if(!validBackup(o)){badFile();return}
 if(!confirm("Timpa progres saat ini dengan cadangan ini?"))return;
-S.done=o.data.done;S.start=o.data.start;save();
+S.done=o.data.done;S.start=o.data.start;S.dates=isObj(o.data.dates)?o.data.dates:{};save();
 T=today();sel=T;mo=Math.ceil(T/30);
 buildChart();road();tabs();day();stats();
 const st=el("st");if(st)st.value=S.start;
