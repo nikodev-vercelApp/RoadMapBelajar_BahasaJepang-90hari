@@ -187,11 +187,6 @@ if(!el)return;const r=el.getBoundingClientRect();tiny(r.left+r.width/2,r.top+r.h
 },0);
 });
 addEventListener("jp:daydone",()=>{shower(RM?.7:1.5,Math.round(80*pf()))});
-addEventListener("jp:streak",e=>{
-if(!(e.detail||{}).increased)return;
-const el=document.getElementById("s3");if(!el)return;
-const r=el.getBoundingClientRect();starBurst(r.left+r.width/2,r.top+r.height/2,Math.round(20*pf()));ensure();
-});
 addEventListener("jp:milestone",()=>{cannons()});
 addEventListener("jp:boss",()=>{giftStart();shower(RM?1.2:3,Math.round(110*pf()))});
 addEventListener("jp:nav",()=>{

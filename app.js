@@ -22,7 +22,6 @@ $("#db").style.width="0";setTimeout(bar,60);
 function stats(){
 let n=0;for(let d=1;d<=90;d++)n+=full(d);
 let s=0,i=T;if(!full(i))i--;while(i>0&&full(i)){s++;i--}
-$("#s1").textContent=T;$("#s2").textContent=n+"/90";$("#s3").textContent="🔥 "+s;$("#all").style.width=n/90*100+"%";
 const md=mood(s);
 window.JP.streak=s;window.JP.mood=md;
 if(lastStreak!==null&&s!==lastStreak){const up=s>lastStreak;emit("streak",{streak:s,increased:up});if(up&&(s==7||s==30||s==60||s==90))emit("milestone",{streak:s})}
@@ -103,7 +102,7 @@ card.classList.toggle("on",on);card.classList.remove("pop");void card.offsetWidt
 save();bar();stats();paintRow(sel);chartDay(sel);
 emit("task",{day:sel,index:i,done:on});
 if(on){const r=e.target.nextElementSibling.getBoundingClientRect();burst(r.left+15,r.top+15,16);
-if(!was&&full(sel)){cheer(true);say("🎉 Hari "+sel+" selesai! すごい！");emit("daydone",{day:sel});if(sel==30||sel==60||sel==90)emit("boss",{day:sel})}else cheer(false)}
+if(!was&&full(sel)){cheer(true);emit("daydone",{day:sel});if(sel==30||sel==60||sel==90)emit("boss",{day:sel})}else cheer(false)}
 };
 $("#pv").onclick=()=>pick(Math.max(1,sel-1));
 $("#nx").onclick=()=>pick(Math.min(90,sel+1));
@@ -112,9 +111,6 @@ $("#chart").onclick=e=>{const c=e.target.closest(".cd");if(c)pick(+c.dataset.d,1
 $("#chart").onpointerover=e=>{const c=e.target.closest(".cd");if(c){const d=+c.dataset.d;$("#tip").textContent="Hari "+d+": "+cnt(d)+" dari "+tasks(d).length+" tugas selesai"}};
 $("#tabs").innerHTML=M.map((m,i)=>`<button data-m="${i+1}">${m[0]}</button>`).join(" ");
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){mo=+b.dataset.m;road();tabs()}};
-$("#go").onclick=()=>{T=today();pick(T,1)};
-$("#st").value=S.start;
-$("#st").onchange=e=>{S.start=e.target.value||S.start;save();T=today();buildChart();stats();pick(T)};
 $("#rs").onclick=()=>{if(confirm("Hapus semua ceklis dan mulai dari awal?")){S.done={};save();buildChart();road();day();stats()}};
 const ttl=$("#ttl");ttl.setAttribute("aria-label",ttl.textContent);
 ttl.innerHTML=[...ttl.textContent].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join("");
