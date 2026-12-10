@@ -76,7 +76,7 @@
 </section>
 <section class="card rv" id="peta">
 <h2>Peta Task</h2>
-<p class="sub">Setiap kotak = satu kegiatan. Klik kotak untuk membuka harinya.</p>
+<p class="sub">Setiap kotak = satu kegiatan. Klik untuk melihat harinya, ketuk dua kali untuk membuka detail kegiatan.</p>
 <div class="pmeta"><span id="pcnt"></span></div>
 <div class="pgrid scroll-v" id="pgrid"></div>
 <div id="ptip" role="status" aria-live="polite"></div>
@@ -109,6 +109,19 @@
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
+
+<div id="tmodal" hidden>
+<div id="tmov" data-close></div>
+<div id="tmpanel" role="dialog" aria-modal="true" aria-labelledby="tmtitle">
+<button id="tmx" type="button" aria-label="Tutup panel">&times;</button>
+<h3 id="tmtitle"></h3>
+<p id="tmsub"></p>
+<span id="tmdur"></span>
+<ol id="tmsteps"></ol>
+<div id="tmchips" class="chips"></div>
+<div id="tmfoot"><button id="tmtoggle" class="btn" type="button">Tandai selesai</button></div>
+</div>
+</div>
 <noscript><p class="nojs">Aktifkan JavaScript untuk memakai roadmap ini.</p></noscript>
 
 <script src="data.js"></script>
