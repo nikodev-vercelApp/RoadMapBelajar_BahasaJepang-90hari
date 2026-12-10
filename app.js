@@ -98,7 +98,7 @@ list.onpointerout=e=>{const c=e.target.closest(".task");if(c&&!c.contains(e.rela
 list.onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const p=decodeURIComponent(b.dataset.p);(navigator.clipboard?navigator.clipboard.writeText(p):Promise.reject()).then(()=>{say("Prompt disalin! Tempel di ChatGPT");if(window.JPSound)JPSound.play("copy")},()=>prompt("Salin prompt ini:",p))};
 list.onchange=e=>{
 const i=+e.target.dataset.i,a=S.done[sel]=S.done[sel]||[],was=full(sel),on=e.target.checked,card=e.target.closest(".task");
-if(on){if(!a.includes(i))a.push(i)}else{const k=a.indexOf(i);if(k>=0)a.splice(k,1)}
+if(on){if(!a.includes(i))a.push(i);markDone(sel,i)}else{const k=a.indexOf(i);if(k>=0)a.splice(k,1);unmarkDone(sel,i)}
 card.classList.toggle("on",on);card.classList.remove("pop");void card.offsetWidth;if(on)card.classList.add("pop");
 save();bar();stats();paintRow(sel);chartDay(sel);
 emit("task",{day:sel,index:i,done:on});
@@ -115,7 +115,7 @@ $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){mo=+b.dataset.m;
 $("#go").onclick=()=>{T=today();pick(T,1)};
 $("#st").value=S.start;
 $("#st").onchange=e=>{S.start=e.target.value||S.start;save();T=today();buildChart();stats();pick(T)};
-$("#rs").onclick=()=>{if(confirm("Hapus semua ceklis dan mulai dari awal?")){S.done={};save();buildChart();road();day();stats()}};
+$("#rs").onclick=()=>{if(confirm("Hapus semua ceklis dan mulai dari awal?")){S.done={};S.dates={};save();buildChart();road();day();stats()}};
 const ttl=$("#ttl");ttl.setAttribute("aria-label",ttl.textContent);
 ttl.innerHTML=[...ttl.textContent].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join("");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
