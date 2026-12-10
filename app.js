@@ -122,3 +122,29 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$(".rv").forEach(c=>io.observe(c));
 tabs();road();day();stats();buildChart();
 setTimeout(()=>say("こんにちは！ Ayo mulai belajar"),1200);
+
+/* ===== Peta Task: grid kotak kecil, satu kotak per kegiatan ===== */
+const PM=[];for(let d=1;d<=90;d++)tasks(d).forEach((t,i)=>PM.push({d,i,t}));
+const curIdx=()=>{for(let k=0;k<PM.length;k++){const p=PM[k];if(!(S.done[p.d]||[]).includes(p.i))return k}return -1};
+function peta(){
+let h="",lastW=-1,c=curIdx();
+PM.forEach((p,k)=>{const w=Math.floor((p.d-1)/7);
+if(w!=lastW){if(lastW!=-1)h+="</div></div>";lastW=w;h+=`<div class="pm-grp"><p class="pm-lbl">Minggu ${w+1}: ${W[w][0]}</p><div class="pm-grid">`}
+const dn=S.done[p.d]||[],cl=(dn.includes(p.i)?" done":"")+(k==c?" cur":"");
+h+=`<button type="button" class="pm-c${cl}" data-d="${p.d}" data-i="${p.i}" aria-label="Hari ${p.d}: ${p.t.t}"></button>`});
+h+="</div></div>";
+$("#pmap").innerHTML=h;
+}
+const pmTip=$("#pmTip");
+function pmShow(el){const p=PM.find(x=>x.d==+el.dataset.d&&x.i==+el.dataset.i);if(!p)return;
+pmTip.innerHTML=`${p.t.t}<em>Hari ${p.d} · ${dl(p.d)}</em>`;
+const r=el.getBoundingClientRect();
+pmTip.style.left=Math.min(innerWidth-130,Math.max(130,r.left+r.width/2))+"px";
+pmTip.style.top=r.top+"px";
+pmTip.classList.add("on")}
+const pmHide=()=>pmTip.classList.remove("on");
+$("#pmap").addEventListener("pointerover",e=>{const b=e.target.closest(".pm-c");if(b)pmShow(b)});
+$("#pmap").addEventListener("pointerout",e=>{const b=e.target.closest(".pm-c");if(b&&!b.contains(e.relatedTarget))pmHide()});
+$("#pmap").addEventListener("scroll",pmHide,true);
+addEventListener("scroll",pmHide,{passive:true});
+$("#pmap").onclick=e=>{const b=e.target.closest(".pm-c");if(!b)return;pick(+b.dataset.d,1);pmShow(b)};

@@ -228,3 +228,21 @@ header{padding-top:44px}
 @keyframes wv2{to{transform:translateX(-200px)}}
 @keyframes dr{to{transform:translateX(900px)}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+/* Peta Task — grid kotak kecil seperti kalender */
+.pmap{position:relative;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.pm-grp{min-width:0}
+.pm-lbl{font-size:11px;font-weight:900;color:var(--deep);margin:0 0 4px;line-height:1.2;white-space:nowrap}
+.pm-grid{display:grid;grid-template-columns:repeat(auto-fill,20px);gap:3px}
+.pm-c{width:20px;height:20px;border-radius:4px;background:#E0F2FE;border:1px solid var(--edge);cursor:pointer;padding:0;transition:transform .12s,box-shadow .12s}
+.pm-c:hover{transform:scale(1.35);box-shadow:0 2px 8px rgba(3,105,161,.35);z-index:1;position:relative}
+.pm-c.done{background:#0EA5E9;border-color:#0EA5E9}
+.pm-c.cur{border:2px solid #0369A1;animation:pmpulse 1.6s ease-in-out infinite}
+@keyframes pmpulse{0%,100%{box-shadow:0 0 0 0 rgba(3,105,161,.45)}50%{box-shadow:0 0 0 5px rgba(3,105,161,0)}}
+#pmTip{position:fixed;z-index:12;max-width:240px;background:var(--ink2);color:#fff;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;line-height:1.4;pointer-events:none;opacity:0;transform:translate(-50%,-118%) scale(.92);transition:opacity .12s,transform .12s;box-shadow:0 3px 0 var(--edge-dark)}
+#pmTip.on{opacity:1;transform:translate(-50%,-128%) scale(1)}
+#pmTip em{display:block;font-style:normal;font-size:10.5px;color:#7dd3fc;margin-top:2px}
+.pm-lg{margin-top:12px}
+.pm-lg i.pm-ok{background:#0EA5E9}
+.pm-lg i.pm-non{background:#E0F2FE;border:1px solid var(--edge)}
+.pm-lg i.pm-cur{background:#E0F2FE;border:2px solid #0369A1}
+@media(max-width:600px){.pm-grid{grid-template-columns:repeat(auto-fill,18px)}.pm-c{width:18px;height:18px}}
