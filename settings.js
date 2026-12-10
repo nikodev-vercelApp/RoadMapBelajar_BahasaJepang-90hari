@@ -121,7 +121,6 @@ if(!confirm("Timpa progres saat ini dengan cadangan ini?"))return;
 S.done=o.data.done;S.start=o.data.start;save();
 T=today();sel=T;mo=Math.ceil(T/30);
 buildChart();road();tabs();day();stats();
-const st=el("st");if(st)st.value=S.start;
 toast("Progres dipulihkan");sound("daydone");
 };
 rd.onerror=badFile;
