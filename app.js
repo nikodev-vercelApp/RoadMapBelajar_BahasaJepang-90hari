@@ -117,7 +117,7 @@ $("#st").value=S.start;
 $("#st").onchange=e=>{S.start=e.target.value||S.start;save();T=today();buildChart();stats();pick(T)};
 $("#rs").onclick=()=>{if(confirm("Hapus semua ceklis dan mulai dari awal?")){S.done={};save();buildChart();road();day();stats()}};
 const ttl=$("#ttl");ttl.setAttribute("aria-label",ttl.textContent);
-ttl.innerHTML=[...ttl.textContent].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join(" ");
+ttl.innerHTML=[...ttl.textContent].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join("");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
 $$(".rv").forEach(c=>io.observe(c));
 tabs();road();day();stats();buildChart();
