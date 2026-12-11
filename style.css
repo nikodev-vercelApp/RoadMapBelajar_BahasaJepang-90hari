@@ -148,8 +148,10 @@ button.chip:active{box-shadow:none}
 .scroll-v::-webkit-scrollbar-track{background:var(--pale);border-radius:8px}
 .scroll-v::-webkit-scrollbar-thumb{background:var(--sky);border-radius:8px;border:2px solid var(--pale)}
 .scroll-v::-webkit-scrollbar-thumb:hover{background:var(--deep)}
-/* Kumo mascot */
-#kumo{position:fixed;right:16px;bottom:16px;z-index:8;width:140px;height:110px;cursor:pointer;animation:fl 4s ease-in-out infinite}
+/* Kumo mascot — tetap di pojok kanan bawah; ukuran ±50% dari sebelumnya (transform scale .5,
+   transform-origin pojok sehingga posisi 16px tetap); z-index:1 < z-index kartu (.card z-index:2)
+   agar maskot tidak pernah menimpa konten kartu. Animasi & interaksi dipertahankan. */
+#kumo{position:fixed;left:auto;right:16px;bottom:16px;z-index:1;width:140px;height:110px;transform:scale(.5);transform-origin:bottom right;cursor:pointer;animation:fl 4s ease-in-out infinite}
 #kumo.has3d{animation:none}
 #kumo:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:60px}
 #kumo3d{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}
