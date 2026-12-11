@@ -87,7 +87,7 @@ const cv=$("#fx"),cx=cv.getContext("2d");let P=[],PW,PH,ox=-999,oy=-999,nx=0,ny=
 const fit=()=>{PW=cv.width=innerWidth;PH=cv.height=innerHeight};fit();addEventListener("resize",fit);
 addEventListener("pointermove",e=>{ox=e.clientX;oy=e.clientY;nx=ox/innerWidth*2-1;ny=oy/innerHeight*2-1;last=performance.now()});
 addEventListener("pointerup",()=>{ox=oy=-999});
-for(let i=0;i<(innerWidth<600?26:50);i++){const z=.4+Math.random()*.9;P.push({x:Math.random()*PW,y:Math.random()*PH,z,s:z*7,v:z*1.1+.2,a:Math.random()*6.3,w:.012+Math.random()*.02,r:Math.random()*6.3,c:Math.random()<.65?"255,200,226":"255,255,255"})}
+for(let i=0;i<(innerWidth<600?13:25);i++){const z=.4+Math.random()*.9;P.push({x:Math.random()*PW,y:Math.random()*PH,z,s:z*7,v:z*1.1+.2,a:Math.random()*6.3,w:.012+Math.random()*.02,r:Math.random()*6.3,c:Math.random()<.65?"255,200,226":"255,255,255"})}
 function burst(x,y,n){if(window.fx3d){window.fx3d.burst(x,y,n);return}for(let i=0;i<n;i++){const a=Math.random()*6.3,v=2+Math.random()*6;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,z:1,s:4+Math.random()*5,a:Math.random()*6,w:.05,r:Math.random()*6,life:90,c:Math.random()<.6?"255,200,226":"255,255,255"})}}
 function loop(t){
 const idle=t-last>2500,tx=idle?Math.sin(t/1700)*.5:nx,ty=idle?Math.cos(t/2300)*.3:ny;

@@ -52,7 +52,7 @@ emitters.push({t:0,dur:2.5,rate:60*pf()/2.5,acc:0,fn(){const s=Math.random()<.5,
 starBurst(W/2,H*.38,Math.round(40*pf()));ensure();
 }
 function tiny(x,y){petalBurst(x,y,4);starBurst(x,y,2);ensure()}
-function ambientTarget(){return RM?0:Math.round((innerWidth<600?26:50)*pf())}
+function ambientTarget(){return RM?0:Math.round((innerWidth<600?13:25)*pf())}
 function seedAmbient(){
 for(let i=petals.length-1;i>=0;i--)if(petals[i].amb)petals.splice(i,1);
 const n=ambientTarget();
@@ -216,6 +216,9 @@ petalCols=[new T3.Color(0xffc8e2),new T3.Color(0xffffff)];
 confCols=[new T3.Color(0x38bdf8),new T3.Color(0x58cc02),new T3.Color(0xffc800),new T3.Color(0xffffff)];
 starCols=[new T3.Color(0xffc800)];
 petalMesh=makeMesh(new T3.SphereGeometry(1,7,5),PCAP);
+/* kelopak sakura: semi-transparan & selalu di belakang kartu konten */
+petalMesh.material.transparent=true;petalMesh.material.opacity=.5;petalMesh.material.depthWrite=false;
+petalMesh.renderOrder=-10;
 confMesh=makeMesh(new T3.BoxGeometry(1,1,.16),CCAP);
 starMesh=makeMesh(new T3.OctahedronGeometry(1,0),SCAP);
 buildGift();
