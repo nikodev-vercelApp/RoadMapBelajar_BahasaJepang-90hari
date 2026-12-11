@@ -47,8 +47,10 @@ header .card{flex:none}
 .l{position:absolute;transform:translateZ(var(--z,0))}
 .stage>.kicker,.stage>h1,.stage>.tagline{position:relative}
 .kicker{background:rgba(255,255,255,.92);color:var(--deep);font-weight:900;font-size:13px;letter-spacing:.14em;padding:6px 16px;border-radius:999px;border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge)}
-h1{font-size:clamp(20px,2.4vw,30px);font-weight:900;color:#fff;letter-spacing:.02em;line-height:1.15;max-width:min(900px,100%);overflow-wrap:break-word;text-shadow:0 1px 0 #0ea5e9,0 2px 0 #0284c7,0 3px 0 var(--deep),0 5px 0 var(--edge-dark),0 14px 22px rgba(3,105,161,.5)}
-#ttl span{display:inline-block;animation:wv 2.6s ease-in-out infinite;animation-delay:calc(var(--i) * .13s)}
+h1{font-size:clamp(20px,2.4vw,30px);font-weight:900;color:#fff;letter-spacing:.02em;line-height:1.15;max-width:min(900px,100%);text-wrap:balance;word-break:normal;overflow-wrap:normal;text-shadow:0 1px 0 #0ea5e9,0 2px 0 #0284c7,0 3px 0 var(--deep),0 5px 0 var(--edge-dark),0 14px 22px rgba(3,105,161,.5)}
+/* Judul utama lebih panjang: kecilkan font sedikit agar tetap muat tanpa memotong kata */
+#ttl{font-size:clamp(17px,2vw,25px)}
+#ttl span{display:inline-block;white-space:pre;animation:wv 2.6s ease-in-out infinite;animation-delay:calc(var(--i) * .13s)}
 .tagline{color:var(--ink2);font-weight:900;font-size:clamp(12px,1.4vw,15px);max-width:100%;overflow-wrap:break-word}
 .sun{right:8%;top:6%;width:70px;height:70px;border-radius:50%;background:radial-gradient(#fff6c2,#fde68a 60%,#fbbf24);box-shadow:0 0 40px 10px #fde68acc}
 .sun:before{content:"";position:absolute;inset:-34px;border-radius:50%;background:repeating-conic-gradient(#fde68a77 0 7deg,#0000 7deg 20deg);-webkit-mask:radial-gradient(#0000 36%,#000 38%,#0000 70%);mask:radial-gradient(#0000 36%,#000 38%,#0000 70%);animation:spin 30s linear infinite}

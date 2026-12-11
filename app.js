@@ -160,7 +160,14 @@ $("#st").value=S.start;
 $("#st").onchange=e=>{S.start=e.target.value||S.start;save();T=today();buildChart();stats();pick(T)};
 $("#rs").onclick=()=>{if(confirm("Hapus semua ceklis dan mulai dari awal?")){S.done={};S.comp={};save();buildChart();stats();peta()}};
 const ttl=$("#ttl");ttl.setAttribute("aria-label",ttl.textContent);
-ttl.innerHTML=[...ttl.textContent].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join(" ");
+ttl.innerHTML=[...ttl.textContent].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join("");
+/* Double klik pada judul selalu memunculkan toolbar pengaturan */
+$("#ttl").addEventListener("dblclick",e=>{
+e.preventDefault();
+const tb=$("#toolbar");if(!tb)return;
+tb.style.display="";
+say("Toolbar ditampilkan");
+});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
 $$(".rv").forEach(c=>io.observe(c));
 stats();buildChart();petaStruct();
