@@ -59,18 +59,11 @@ header .card{margin-top:20px;text-align:left}
 h2{font-size:24px;font-weight:900;color:var(--ink);line-height:1.25}
 .sub{font-size:14px;color:var(--deep);font-weight:700;margin-top:6px;line-height:1.5}
 /* Two-column layout */
-.cols{display:grid;grid-template-columns:1fr;gap:24px;margin-top:24px}
-.colL{min-width:0}
+.cols{display:grid;gap:24px;margin-top:24px}
 .colR{display:grid;gap:24px;align-content:start;min-width:0}
 @media(min-width:1100px){
 main{max-width:1280px;padding:20px 24px 140px}
 .stage{height:300px}
-.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-#today{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--sky) var(--pale)}
-#today::-webkit-scrollbar{width:10px}
-#today::-webkit-scrollbar-track{background:var(--pale);border-radius:8px}
-#today::-webkit-scrollbar-thumb{background:var(--sky);border-radius:8px;border:2px solid var(--pale)}
-#today::-webkit-scrollbar-thumb:hover{background:var(--deep)}
 }
 /* Stats tiles */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -89,7 +82,6 @@ main{max-width:1280px;padding:20px 24px 140px}
 .bar{height:18px;border-radius:999px;background:var(--pale);overflow:hidden;margin:14px 0;box-shadow:inset 0 2px 0 rgba(3,105,161,.08)}
 .bar i{display:block;height:100%;width:0;border-radius:999px;background-size:200% 100%;transition:width .9s cubic-bezier(.2,.9,.3,1.1);animation:sh 2.4s linear infinite}
 .bar.all i{background-image:linear-gradient(90deg,#38bdf8,#7dd3fc,#0ea5e9,#38bdf8)}
-.bar.day i{background-image:linear-gradient(90deg,#58cc02,#8ee000,#46a302,#58cc02)}
 /* Controls row + buttons */
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px;font-weight:700;color:var(--deep)}
 .row input{border:2px solid var(--deep);border-radius:12px;padding:8px 10px;color:var(--ink);background:#fff;font-weight:700}
@@ -99,28 +91,6 @@ main{max-width:1280px;padding:20px 24px 140px}
 .btn.danger{background:#fff;color:#c22f2f;border:2px solid #ffc9c9;box-shadow:0 4px 0 #ffc9c9}
 .btn.danger:hover{background:#fff5f5;box-shadow:0 6px 0 #ffc9c9}
 .btn.danger:active{box-shadow:none}
-/* Day navigation */
-.nav{display:flex;align-items:center;gap:12px;text-align:center}
-.navttl{flex:1;min-width:0}
-.nav button{flex:none;width:46px;height:46px;border:2px solid var(--edge);border-radius:50%;background:#fff;color:var(--deep);font-size:24px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 4px 0 var(--edge);transition:transform .12s,box-shadow .12s}
-.nav button:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--edge)}
-.nav button:active{transform:translateY(4px);box-shadow:none}
-/* Task cards */
-.task{position:relative;background:#fff;border:2px solid var(--pale);border-left:6px solid var(--sky);border-radius:18px;padding:14px 16px;margin-top:12px;box-shadow:0 3px 0 #d9edfb;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .2s,background .3s,border-color .3s;animation:rise .5s both;animation-delay:calc(var(--i) * 80ms)}
-.task.on{background:#f1fbe6;border-color:#d3f0b2;border-left-color:var(--green);box-shadow:0 3px 0 #c9e9a6}
-.task.pop{animation:pop2 .5s}
-.hd{position:relative;display:flex;gap:12px;align-items:center;cursor:pointer;font-weight:700;line-height:1.35;transform-style:preserve-3d}
-.hd input{position:absolute;opacity:0;width:34px;height:34px}
-.hd b{flex:none;width:34px;height:34px;border-radius:50%;border:3px solid var(--deep);background:#fff;display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;box-shadow:0 3px 0 var(--edge);transition:background .25s,border-color .25s,box-shadow .25s;transform-style:preserve-3d}
-.hd input:checked+b{background:var(--green);border-color:var(--green-dark);box-shadow:0 3px 0 var(--green-dark);animation:coin .7s}
-.hd input:checked+b:after{content:"✓"}
-.hd input:focus-visible+b{outline:3px solid var(--ink);outline-offset:3px}
-.hd span{transform:translateZ(12px);font-size:16px}
-.hd em{margin-left:auto;font-style:normal;font-size:12px;font-weight:900;background:var(--pale);color:var(--deep);padding:4px 10px;border-radius:999px;white-space:nowrap;transform:translateZ(12px)}
-.task.on .hd span{text-decoration:line-through;opacity:.6}
-.how{margin:10px 0 0 46px;font-size:14px;line-height:1.6}
-.how ol{padding-left:18px}
-.how li{margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{display:inline-block;border:0;text-decoration:none;background:var(--sky);color:var(--ink2);font-weight:900;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer;box-shadow:0 4px 0 var(--deep);transition:transform .12s,box-shadow .12s}
 .chip:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--deep)}
@@ -142,35 +112,6 @@ button.chip:active{box-shadow:none}
 .lg i.c-bad{background:#ff4b4b}
 .lg i.c-non{background:#bae6fd}
 #tip{font-size:14px;font-weight:700;color:var(--deep);min-height:22px;margin-top:8px}
-/* Month tabs + goal */
-.tabs{display:flex;gap:10px;margin-top:14px}
-.tabs button{flex:1;border:2px solid var(--edge);border-radius:16px;padding:11px 6px;font-weight:900;font-size:15px;color:var(--deep);background:#fff;cursor:pointer;box-shadow:0 4px 0 var(--edge);transition:transform .12s,box-shadow .12s,background .2s,color .2s}
-.tabs button:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--edge)}
-.tabs button:active{transform:translateY(4px);box-shadow:none}
-.tabs button.on{background:var(--sky);color:var(--ink2);border-color:var(--deep);box-shadow:0 4px 0 var(--deep)}
-.tabs button.on:hover{box-shadow:0 6px 0 var(--deep)}
-.tabs button.on:active{box-shadow:none}
-.goal{margin-top:14px;font-size:15px;font-weight:900;color:var(--ink);background:var(--pale);border-radius:14px;padding:10px 14px}
-#goal{color:var(--deep)}
-/* Day list */
-.wk{margin:16px 0 4px;font-size:14px;font-weight:900;color:var(--deep)}
-.rd{display:flex;align-items:center;gap:10px;width:100%;border:2px solid var(--pale);border-radius:999px;background:#fff;color:var(--ink);padding:10px 16px;margin-top:8px;cursor:pointer;text-align:left;font-weight:700;box-shadow:0 3px 0 #dbeefb;transition:transform .15s,background .3s,border-color .3s;animation:rise .4s both;animation-delay:calc(var(--i) * 14ms)}
-.rd:hover{transform:translateY(-2px)}
-.rd:active{transform:translateY(2px);box-shadow:none}
-.rd b{min-width:64px;color:var(--deep);font-weight:900}
-.rd span{flex:1;font-size:14px}
-.rd i{flex:none;font-style:normal;display:inline-flex;gap:3px}
-.rd u{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pale);text-decoration:none}
-.rd u.f{background:var(--green)}
-.rd.ok{background:#e9f8d8;border-color:#c4e9a0;box-shadow:0 3px 0 #c4e9a0}
-.rd.sel{outline:3px solid var(--deep);outline-offset:2px}
-.rd.now b:after{content:" ●";color:var(--gold)}
-/* 3D map panel */
-.map3d{position:relative;height:380px;margin-top:14px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#bae6fd,#e0f2fe 55%,#f0f9ff);border:2px solid var(--edge);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
-#map3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
-#map3dTip{position:absolute;left:0;top:0;z-index:2;max-width:230px;background:var(--deep);color:#fff;border-radius:12px;padding:6px 10px;font-size:12px;font-weight:700;line-height:1.4;pointer-events:none;opacity:0;transform:translate(-50%,-115%) scale(.92);transform-origin:bottom center;transition:opacity .15s,transform .15s;box-shadow:0 3px 0 var(--edge-dark)}
-#map3dTip.on{opacity:1;transform:translate(-50%,-125%) scale(1)}
-#map3dTip b{color:#ffe9a3}
 /* Peta Task (grid kotak kegiatan) */
 #peta{position:relative}
 .pmeta{margin-top:10px;font-size:12.5px;font-weight:900;color:var(--deep)}
@@ -230,7 +171,6 @@ header{padding-top:44px}
 .tbtn{padding:7px 10px;font-size:11.5px}
 }
 @media(max-width:600px){
-.map3d{height:320px}
 #toast{bottom:140px}
 }
 /* Keyframes */
@@ -238,9 +178,6 @@ header{padding-top:44px}
 @keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 @keyframes hop{30%{transform:translateY(-36px) scale(.9,1.15)}60%{transform:translateY(0) scale(1.15,.8)}}
 @keyframes spin3{to{transform:perspective(300px) rotateY(360deg)}}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@keyframes pop2{40%{transform:perspective(800px) scale(1.05)}}
-@keyframes coin{0%{transform:perspective(200px) rotateY(0) scale(.6)}60%{transform:perspective(200px) rotateY(540deg) scale(1.3)}100%{transform:perspective(200px) rotateY(720deg) scale(1)}}
 @keyframes sh{to{background-position:-200% 0}}
 @keyframes grow{from{transform:scaleY(0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
