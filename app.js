@@ -43,7 +43,7 @@ c.title="Hari "+d+" · "+tasks(d)[i].t});
 function pick(d,sc){
 const prev=sel;
 sel=d;mo=Math.ceil(d/30);
-if(sc)$("#peta").scrollIntoView({behavior:"smooth"});
+if(sc&&document.documentElement.scrollHeight>innerHeight)$("#peta").scrollIntoView({behavior:"smooth"});
 if(prev!=d)emit("nav",{from:prev,to:d});
 peta();
 }
