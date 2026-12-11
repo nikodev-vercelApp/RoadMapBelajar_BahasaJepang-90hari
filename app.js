@@ -47,17 +47,35 @@ if(sc)$("#peta").scrollIntoView({behavior:"smooth"});
 if(prev!=d)emit("nav",{from:prev,to:d});
 peta();
 }
-const CW=12,CH=130,CB=140;
-function candle(d,an){
-const n=tasks(d).length,c=cnt(d),st=full(d)?"ok":c?"mid":d<T?"bad":"",x=(d-1)*CW,col={ok:"#58cc02",mid:"#f59e0b",bad:"#ff4b4b","":"#bae6fd"}[st],bh=st=="bad"?3:c/n*CH;
-return `<g class="cd" data-d="${d}" style="--i:${an?0:d}"><rect x="${x+5}" y="${CB-CH}" width="2" height="${CH}" fill="${col}" opacity=".6"/>${bh?`<rect x="${x+2}" y="${CB-bh}" width="8" height="${bh}" rx="2" fill="${col}"/>`:""}<rect x="${x}" y="0" width="${CW}" height="${CB+4}" fill="transparent"/>${d==T?`<path d="M${x+6} ${CB+4}l-4 7h8z" fill="#0369a1"/>`:""}</g>`;
+/* ---- Grafik: satu lilin = satu hari, tinggi = jumlah task selesai hari itu ---- */
+const CDW=26,CDH=130,CDB=140,CDPADL=30;
+const dayDate=d=>new Date(new Date(S.start+"T00:00:00").getTime()+(d-1)*864e5);
+const fmtTgl=t=>t.toLocaleDateString("id-ID",{day:"numeric",month:"short"});
+function candleList(){
+const m=getCompletionsPerDay();
+let first=null;
+for(let d=1;d<=90;d++)if(m[d]){first=d;break}
+if(first===null)return[];
+const out=[];let prev=0;
+for(let d=first;d<=T;d++){const c=m[d]||0;out.push({d,o:prev,c});prev=c}
+return out;
+}
+function candle(x,d,o,c){
+const up=c>o,dn=c<o,col=up?"#22C55E":dn?"#EF4444":"#9CA3AF";
+const yo=CDB-Math.min(o,10)/10*CDH,yc=CDB-Math.min(c,10)/10*CDH,top=Math.min(yo,yc);
+const body=up||dn?`<rect x="${x+7}" y="${top}" width="12" height="${Math.max(Math.abs(yo-yc),2)}" rx="2" fill="${col}"/>`:`<line x1="${x+7}" y1="${yc}" x2="${x+19}" y2="${yc}" stroke="${col}" stroke-width="1.5"/>`;
+return `<g class="cd" data-d="${d}">${body}<rect x="${x}" y="0" width="${CDW}" height="${CDB+4}" fill="transparent"/></g>`;
 }
 function buildChart(){
-const w=90*CW;let s=`<svg viewBox="0 0 ${w} ${CB+24}" width="${w}" height="${CB+24}"><path d="M0 ${CB}H${w}M0 ${CB-CH/2}H${w}M0 ${CB-CH}H${w}" stroke="#0369a133" stroke-dasharray="3 4"/>`;
-for(let d=1;d<=90;d++){s+=candle(d);if(d%10==0||d==1)s+=`<text x="${(d-1)*CW}" y="${CB+20}" font-size="10" fill="#0369a1">${d}</text>`}
-const c=$("#chart");c.innerHTML=s+"</svg>";c.scrollLeft=(T-1)*CW-c.clientWidth/2;
+const L0=candleList(),n=L0.length,MAXD=30,L=n>MAXD?L0.slice(n-MAXD):L0,w=CDPADL+L.length*CDW;
+let maxv=L.length?Math.max(...L.map(x=>Math.max(x.o,x.c))):1;if(maxv<1)maxv=1;
+const step=maxv<=4?1:maxv<=10?2:5;let gs="",lb="";
+for(let v=0;v<=maxv;v+=step){const y=CDB-v/10*CDH;gs+=`<line x1="${CDPADL}" y1="${y}" x2="${w}" y2="${y}" stroke="#0369a133" stroke-dasharray="3 4"/><text x="${CDPADL-6}" y="${y+3}" text-anchor="end" font-size="10" fill="#0369a1">${v}</text>`}
+let s=`<svg viewBox="0 0 ${w} ${CDB+24}" width="${w}" height="${CDB+24}">`+gs;
+for(let i=0;i<L.length;i++){const x=CDPADL+i*CDW;s+=candle(x,L[i].d,L[i].o,L[i].c);if(i==0||i==L.length-1||i%5==0)lb+=`<text x="${x+CDW/2}" y="${CDB+18}" text-anchor="middle" font-size="9" fill="#0369a1">${fmtTgl(dayDate(L[i].d))}</text>`}
+const c=$("#chart");c.innerHTML=s+lb+"</svg>";c.scrollLeft=w-c.clientWidth;
 }
-const chartDay=d=>{const g=$(`.cd[data-d="${d}"]`);if(g)g.outerHTML=candle(d,1)};
+const chartDay=()=>buildChart();
 const ku=$("#kumo"),bd=ku.querySelector(".body"),sy=$("#say"),eyes=$$(".eye"),stg=$("#stage");let sayT;
 const say=t=>{sy.textContent=t;sy.classList.add("on");clearTimeout(sayT);sayT=setTimeout(()=>sy.classList.remove("on"),2800)};
 const anim=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
@@ -129,18 +147,18 @@ $("#tmtoggle").onclick=()=>{
 const d=tm.d,i=tm.i;if(d==null)return;
 const a=S.done[d]=S.done[d]||[],was=full(d),on=!a.includes(i);
 if(on)a.push(i);else a.splice(a.indexOf(i),1);
-save();stats();chartDay(d);peta();
+if(on)markDone(d,i);else markUndone(d,i);save();stats();chartDay();peta();
 emit("task",{day:d,index:i,done:on});
 if(on){burst(innerWidth/2,innerHeight/2,16);
 if(!was&&full(d)){cheer(true);say("🎉 Hari "+d+" selesai! すごい！");emit("daydone",{day:d});if(d==30||d==60||d==90)emit("boss",{day:d})}else cheer(false)}
 tmFill();
 };
 $("#chart").onclick=e=>{const c=e.target.closest(".cd");if(c)pick(+c.dataset.d,1)};
-$("#chart").onpointerover=e=>{const c=e.target.closest(".cd");if(c){const d=+c.dataset.d;$("#tip").textContent="Hari "+d+": "+cnt(d)+" dari "+tasks(d).length+" tugas selesai"}};
+$("#chart").onpointerover=e=>{const c=e.target.closest(".cd");if(c){const d=+c.dataset.d,m=getCompletionsPerDay();$("#tip").textContent=fmtTgl(dayDate(d))+": "+(m[d]||0)+" task (kemarin "+(m[d-1]||0)+")"}};
 $("#go").onclick=()=>{T=today();pick(T,1)};
 $("#st").value=S.start;
 $("#st").onchange=e=>{S.start=e.target.value||S.start;save();T=today();buildChart();stats();pick(T)};
-$("#rs").onclick=()=>{if(confirm("Hapus semua ceklis dan mulai dari awal?")){S.done={};save();buildChart();stats();peta()}};
+$("#rs").onclick=()=>{if(confirm("Hapus semua ceklis dan mulai dari awal?")){S.done={};S.comp={};save();buildChart();stats();peta()}};
 const ttl=$("#ttl");ttl.setAttribute("aria-label",ttl.textContent);
 ttl.innerHTML=[...ttl.textContent].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join(" ");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
