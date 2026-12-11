@@ -31,5 +31,16 @@ function tasks(d){
 }
 
 const cnt=d=>(S.done[d]||[]).length,full=d=>cnt(d)>=tasks(d).length;
+/* ---- Pencatatan tanggal selesai tiap task (dipakai grafik harian) ---- */
+const dkey=t=>[t.getFullYear(),String(t.getMonth()+1).padStart(2,"0"),String(t.getDate()).padStart(2,"0")].join("-");
+if(!S.comp)S.comp={};
+const markDone=(d,i)=>{const k=dkey(new Date());(S.comp[k]=S.comp[k]||[]).push([d,+i])};
+const markUndone=(d,i)=>{const cur=+(S.done[d]||[]).filter(x=>x==i).length;for(let n=0;n<cur;n++){const k=dkey(new Date()),a=S.comp[k];if(!a)return;const x=a.findIndex(p=>p[0]==d&&p[1]==+i);if(x>-1){a.splice(x,1);if(!a.length)delete S.comp[k]}}};
+function getCompletionsPerDay(){
+const m={};
+for(const k in S.comp){const a=S.comp[k];if(Array.isArray(a))for(const p of a)m[p[0]]=(m[p[0]]||0)+1}
+for(let d=1;d<=90;d++){const c=(S.done[d]||[]).length;if(c>(m[d]||0))m[d]=c}
+return m;
+}
 let T=today(),sel=T,mo=Math.ceil(T/30);
 const dl=d=>new Date(new Date(S.start+"T00:00:00").getTime()+(d-1)*864e5).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"});
