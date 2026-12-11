@@ -11,14 +11,6 @@ return"neutral";
 }
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const chip=c=>c.k=="ai"?`<button class="chip" data-p="${encodeURIComponent(c.q)}">🤖 Salin prompt ChatGPT</button>`:`<a class="chip" target="_blank" rel="noopener" href="https://www.${c.k=="yt"?"youtube.com/results?search_query=":"google.com/search?q="}${encodeURIComponent(c.q)}">${c.k=="yt"?"▶ YouTube":"🔎 Google"}: ${c.q}</a>`;
-const bar=()=>{$("#db").style.width=cnt(sel)/tasks(sel).length*100+"%"};
-function day(){
-const t=tasks(sel),w=Math.floor((sel-1)/7),dn=S.done[sel]||[];
-$("#dt").textContent=sel==T?"Hari "+sel+": tugas hari ini":"Hari "+sel;
-$("#dd").textContent=dl(sel)+" | Minggu "+(w+1)+": "+W[w][0];
-$("#list").innerHTML=t.map((x,i)=>`<div class="task${dn.includes(i)?" on":""}" style="--i:${i}"><label class="hd"><input type="checkbox" data-i="${i}"${dn.includes(i)?" checked":""}><b></b><span>${x.t}</span><em>${x.m} mnt</em></label><div class="how"><ol>${x.s.map(s=>`<li>${s}</li>`).join("")}</ol>${x.c.length?`<div class="chips">${x.c.map(chip).join(" ")}</div>`:""}</div></div>`).join(" ");
-$("#db").style.width="0";setTimeout(bar,60);
-}
 function stats(){
 let n=0;for(let d=1;d<=90;d++)n+=full(d);
 let s=0,i=T;if(!full(i))i--;while(i>0&&full(i)){s++;i--}
@@ -30,16 +22,6 @@ lastStreak=s;
 if(md!==lastMood){lastMood=md;emit("mood",{mood:md})}
 emit("state");
 }
-function road(){
-const a=(mo-1)*30+1;let h="";
-for(let d=a;d<a+30;d++){const w=Math.floor((d-1)/7);
-if(d==a||(d-1)%7==0)h+=`<p class="wk">Minggu ${w+1}: ${W[w][0]}</p>`;
-const t=tasks(d),dn=S.done[d]||[];
-h+=`<button class="rd${full(d)?" ok":""}${d==sel?" sel":""}${d==T?" now":""}" data-d="${d}" style="--i:${d-a}"><b>Hari ${d}</b><span>${t[0].t.replace(/^\S+ /,"")}</span><i>${t.map((_,i)=>`<u class="${dn.includes(i)?"f":""}"></u>`).join("")}</i></button>`}
-$("#road").innerHTML=h;$("#goal").textContent=M[mo-1][1];
-}
-function paintRow(d){const r=$(`.rd[data-d="${d}"]`);if(!r)return;const dn=S.done[d]||[];r.classList.toggle("ok",full(d));r.querySelectorAll("u").forEach((u,i)=>u.classList.toggle("f",dn.includes(i)))}
-const tabs=()=>$$("#tabs button").forEach((b,i)=>b.classList.toggle("on",i==mo-1));
 /* ---- Peta Task: grid kotak kecil, satu kotak per kegiatan ---- */
 let petaDone=null;
 function petaStruct(){
@@ -60,9 +42,8 @@ c.title="Hari "+d+" · "+tasks(d)[i].t});
 }
 function pick(d,sc){
 const prev=sel;
-sel=d;const m=Math.ceil(d/30);
-if(m!=mo){mo=m;road();tabs()}else $$(".rd").forEach(r=>r.classList.toggle("sel",+r.dataset.d==d));
-day();if(sc)$("#today").scrollIntoView({behavior:"smooth"});
+sel=d;mo=Math.ceil(d/30);
+if(sc)$("#peta").scrollIntoView({behavior:"smooth"});
 if(prev!=d)emit("nav",{from:prev,to:d});
 peta();
 }
@@ -111,24 +92,8 @@ cx.beginPath();cx.ellipse(0,0,p.s,p.s*.62,0,0,6.3);cx.fill();cx.restore();
 requestAnimationFrame(loop);
 }
 if(!RM)requestAnimationFrame(loop);
-const list=$("#list");
-list.onpointermove=e=>{if(e.pointerType=="touch")return;const c=e.target.closest(".task");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*8+"deg");c.style.setProperty("--rx",-((e.clientY-r.top)/r.height-.5)*6+"deg")};
-list.onpointerout=e=>{const c=e.target.closest(".task");if(c&&!c.contains(e.relatedTarget)){c.style.setProperty("--ry","0deg");c.style.setProperty("--rx","0deg")}};
 const copyPrompt=b=>{const p=decodeURIComponent(b.dataset.p);(navigator.clipboard?navigator.clipboard.writeText(p):Promise.reject()).then(()=>{say("Prompt disalin! Tempel di ChatGPT");if(window.JPSound)JPSound.play("copy")},()=>prompt("Salin prompt ini:",p))};
-list.onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;copyPrompt(b)};
-list.onchange=e=>{
-const i=+e.target.dataset.i,a=S.done[sel]=S.done[sel]||[],was=full(sel),on=e.target.checked,card=e.target.closest(".task");
-if(on){if(!a.includes(i))a.push(i)}else{const k=a.indexOf(i);if(k>=0)a.splice(k,1)}
-card.classList.toggle("on",on);card.classList.remove("pop");void card.offsetWidth;if(on)card.classList.add("pop");
-save();bar();stats();paintRow(sel);chartDay(sel);peta();
-emit("task",{day:sel,index:i,done:on});
-if(on){const r=e.target.nextElementSibling.getBoundingClientRect();burst(r.left+15,r.top+15,16);
-if(!was&&full(sel)){cheer(true);say("🎉 Hari "+sel+" selesai! すごい！");emit("daydone",{day:sel});if(sel==30||sel==60||sel==90)emit("boss",{day:sel})}else cheer(false)}
-};
-$("#pv").onclick=()=>pick(Math.max(1,sel-1));
-$("#nx").onclick=()=>pick(Math.min(90,sel+1));
 window.addEventListener("jp:state",()=>{if(window.petaRefresh)petaRefresh()});
-$("#road").onclick=e=>{const b=e.target.closest(".rd");if(b)pick(+b.dataset.d,1)};
 window.petaRefresh=peta;
 $("#pgrid").onclick=e=>{const b=e.target.closest(".pc");if(!b)return;pick(+b.dataset.d,1);const r=b.getBoundingClientRect(),tip=$("#ptip");tip.textContent="Hari "+b.dataset.d+" · "+tasks(+b.dataset.d)[+b.dataset.i].t;tip.style.left=r.left+r.width/2+"px";tip.style.top=r.top-8+"px";tip.classList.add("on");clearTimeout(peta.tt);peta.tt=setTimeout(()=>tip.classList.remove("on"),1600)};
 /* ---- Panel detail task: double klik kotak di grid Peta Task ---- */
@@ -164,7 +129,7 @@ $("#tmtoggle").onclick=()=>{
 const d=tm.d,i=tm.i;if(d==null)return;
 const a=S.done[d]=S.done[d]||[],was=full(d),on=!a.includes(i);
 if(on)a.push(i);else a.splice(a.indexOf(i),1);
-save();stats();paintRow(d);chartDay(d);peta();if(d==sel)day();
+save();stats();chartDay(d);peta();
 emit("task",{day:d,index:i,done:on});
 if(on){burst(innerWidth/2,innerHeight/2,16);
 if(!was&&full(d)){cheer(true);say("🎉 Hari "+d+" selesai! すごい！");emit("daydone",{day:d});if(d==30||d==60||d==90)emit("boss",{day:d})}else cheer(false)}
@@ -172,15 +137,13 @@ tmFill();
 };
 $("#chart").onclick=e=>{const c=e.target.closest(".cd");if(c)pick(+c.dataset.d,1)};
 $("#chart").onpointerover=e=>{const c=e.target.closest(".cd");if(c){const d=+c.dataset.d;$("#tip").textContent="Hari "+d+": "+cnt(d)+" dari "+tasks(d).length+" tugas selesai"}};
-$("#tabs").innerHTML=M.map((m,i)=>`<button data-m="${i+1}">${m[0]}</button>`).join(" ");
-$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){mo=+b.dataset.m;road();tabs()}};
 $("#go").onclick=()=>{T=today();pick(T,1)};
 $("#st").value=S.start;
 $("#st").onchange=e=>{S.start=e.target.value||S.start;save();T=today();buildChart();stats();pick(T)};
-$("#rs").onclick=()=>{if(confirm("Hapus semua ceklis dan mulai dari awal?")){S.done={};save();buildChart();road();day();stats()}};
+$("#rs").onclick=()=>{if(confirm("Hapus semua ceklis dan mulai dari awal?")){S.done={};save();buildChart();stats();peta()}};
 const ttl=$("#ttl");ttl.setAttribute("aria-label",ttl.textContent);
 ttl.innerHTML=[...ttl.textContent].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join(" ");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
 $$(".rv").forEach(c=>io.observe(c));
-tabs();road();day();stats();buildChart();petaStruct();
+stats();buildChart();petaStruct();
 setTimeout(()=>say("こんにちは！ Ayo mulai belajar"),1200);
